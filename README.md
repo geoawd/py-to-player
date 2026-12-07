@@ -33,8 +33,18 @@ I used a Pi Zero W as this was readibly available with the header already solder
 - `sudo nano /boot/config.txt`
 - `#dtparam=audio=on`
 
+#### Update December 2026
+- `sudo /boot/firmware/config.txt`
+- `#dtparam=audio=on`
+
+
 ### Raspberry Pi Audio Configuration (Making the Bluetooth Speaker work)
 Setting the audio out to use the bluetooth speaker is slightly trickier. 
+
+####
+- `sudo nano /etc/bluetooth/main.conf`
+- `[Policy]
+AutoEnable=true`
 
 Pair the bluetooth speaker:
 
