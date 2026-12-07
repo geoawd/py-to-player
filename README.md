@@ -46,7 +46,7 @@ Setting the audio out to use the bluetooth speaker is slightly trickier.
 - `[Policy]
 AutoEnable=true`
 
-Pair the bluetooth speaker:
+Pair the bluetooth speaker. Put the speaker in pairing mode, then:
 
 - `bluetoothctl`
 
@@ -89,9 +89,12 @@ Next, I need the python script to launch after a reboot. I did this by adding th
 To make this work we need to use the library for the RFID reader. I used https://github.com/pimylifeup/MFRC522-python. 
 
 ### Install packages
-- pip install pygame
-- pip install spi-dev
-- pip install mfrc-python
+`
+sudo apt install -y python3-rpi-lgpio python3-spidev python3-pygame
+python3 -m venv --system-site-packages ~/venv
+source ~/venv/bin/activate
+pip install --no-deps mfrc522
+`
 
 This MFRC library worked well as I don't need to be able to write to the RFID stickers. I'm only using the NTAG-213 stickers to read the ID and use this to determine what audio to play (the audio files are simply called the name of the NTAG + .mp3. This allows me to use the NTAG-213 stickers that you get lots of on Amazon/ebay for just a few £ - cheap and cheerful but you will get an authentication error when you read them. You can ignore this. 
 
